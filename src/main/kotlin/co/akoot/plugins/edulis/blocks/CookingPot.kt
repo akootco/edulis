@@ -6,6 +6,7 @@ import co.akoot.plugins.bluefox.extensions.setMeta
 import co.akoot.plugins.bluefox.util.text
 import co.akoot.plugins.plushies.Plushies.Companion.key
 import co.akoot.plugins.plushies.api.Interactable
+import co.akoot.plugins.plushies.api.Sound
 import co.akoot.plugins.plushies.api.Storage
 import co.akoot.plugins.plushies.api.openMenu
 import co.akoot.plugins.plushies.util.builders.ItemBuilder
@@ -30,8 +31,8 @@ object CookingPot : Interactable {
     override val removable = true
     override fun width() = 0.75f
     override fun height() = 0.5f
-    override val placeSound = "block.decorated_pot.place"
-    override val breakSound = "block.decorated_pot.break"
+    override val placeSound = Sound("block.decorated_pot.place")
+    override val breakSound = Sound("block.decorated_pot.break")
     override fun item() = ItemBuilder.builder(Material.POISONOUS_POTATO)
         .itemName("Cooking Pot".text)
         .stackSize(1)
@@ -67,12 +68,12 @@ object CookingPot : Interactable {
 
 private class CookingPotGUI(override val entity: Entity) : Storage(
     Component.text("Cooking Pot"), KEY, StorageConfig(rows = 3, openSlots = setOf(1, 2, 3, 10, 11, 12, 23, 25))) {
-    override val openSound = StorageSound(
+    override val openSound = Sound(
         "block.copper_chest.open",
         2f
     )
 
-    override val closeSound = StorageSound(
+    override val closeSound = Sound(
         "block.copper_chest.close",
         2f
     )

@@ -6,6 +6,7 @@ import co.akoot.plugins.bluefox.extensions.withAmount
 import co.akoot.plugins.bluefox.util.text
 import co.akoot.plugins.plushies.Plushies.Companion.key
 import co.akoot.plugins.plushies.api.Interactable
+import co.akoot.plugins.plushies.api.Sound
 import co.akoot.plugins.plushies.api.Storage
 import co.akoot.plugins.plushies.api.openMenu
 import co.akoot.plugins.plushies.util.Recipes.tag
@@ -33,8 +34,8 @@ object CookieJar : Interactable {
     override val removable = true
     override fun width() = 0.5f
     override fun height() = 0.57f
-    override val placeSound = "block.glass.place"
-    override val breakSound = "block.glass.break"
+    override val placeSound = Sound("block.glass.place")
+    override val breakSound = Sound("block.glass.break")
     override fun item() = ItemBuilder.builder(Material.POISONOUS_POTATO)
         .itemName("Cookie Jar".text)
         .stackSize(16)
@@ -72,8 +73,8 @@ object CookieJar : Interactable {
 private class CookieJarGUI(override val entity: Entity) :
     Storage(Component.text("Cookie Jar"), KEY,StorageConfig(InventoryType.HOPPER)) {
 
-    override val openSound = StorageSound("block.decorated_pot.insert")
-    override val closeSound = StorageSound("block.decorated_pot.insert_fail")
+    override val openSound = Sound("block.decorated_pot.insert")
+    override val closeSound = Sound("block.decorated_pot.insert_fail")
     override val static = true
 
 
