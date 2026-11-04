@@ -65,10 +65,6 @@ object CookieJar : Interactable {
 
     override fun remove(entity: Entity, damager: Entity?): Boolean {
         CookieJarGUI.get(entity).remove()
-
-        val display = entity.vehicle as? ItemDisplay
-        display?.setItemStack(item())
-
         return super.remove(entity, damager)
     }
 }
@@ -78,6 +74,7 @@ private class CookieJarGUI(override val entity: Entity) :
 
     override val openSound = StorageSound("block.decorated_pot.insert")
     override val closeSound = StorageSound("block.decorated_pot.insert_fail")
+    override val static = true
 
 
     override fun onClose(event: InventoryCloseEvent) {
