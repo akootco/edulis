@@ -30,7 +30,7 @@ object CookieJar : Interactable {
     override val key = key("cookie_jar")
     override fun translation() = Vector3f(0f, 0.5f, 0f)
     override val pushable = true
-    override val rotatable = true
+    override fun rotation() = 45f
     override val removable = true
     override fun width() = 0.5f
     override fun height() = 0.57f
