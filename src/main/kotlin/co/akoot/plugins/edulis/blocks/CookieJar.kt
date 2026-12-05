@@ -3,15 +3,13 @@ package co.akoot.plugins.edulis.blocks
 import co.akoot.plugins.bluefox.extensions.getMeta
 import co.akoot.plugins.bluefox.extensions.setMeta
 import co.akoot.plugins.bluefox.extensions.withAmount
-import co.akoot.plugins.bluefox.util.text
-import co.akoot.plugins.plushies.Plushies.Companion.key
+import co.akoot.plugins.edulis.Edulis.Companion.key
 import co.akoot.plugins.plushies.api.Interactable
 import co.akoot.plugins.plushies.api.Sound
 import co.akoot.plugins.plushies.api.Storage
 import co.akoot.plugins.plushies.api.openMenu
 import co.akoot.plugins.plushies.util.Recipes.tag
 import co.akoot.plugins.plushies.util.builders.CraftRecipe
-import co.akoot.plugins.plushies.util.builders.ItemBuilder
 import io.papermc.paper.datacomponent.DataComponentTypes
 import io.papermc.paper.datacomponent.item.CustomModelData
 import net.kyori.adventure.text.Component
@@ -36,14 +34,7 @@ object CookieJar : Interactable {
     override fun height() = 0.57f
     override val placeSound = Sound("block.glass.place")
     override val breakSound = Sound("block.glass.break")
-    override fun item() = ItemBuilder.builder(Material.POISONOUS_POTATO)
-        .itemName("Cookie Jar".text)
-        .stackSize(16)
-        .itemModel("edulis:cookie_jar")
-        .unsetData(DataComponentTypes.CONSUMABLE)
-        .unsetData(DataComponentTypes.FOOD)
-        .pdc(key)
-        .build()
+    override fun item() = createItem("Cookie jar")
 
     init {
         tag("planks")?.let {

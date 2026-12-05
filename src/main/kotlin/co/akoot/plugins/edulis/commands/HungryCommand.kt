@@ -4,7 +4,7 @@ import co.akoot.plugins.bluefox.api.FoxCommand
 import co.akoot.plugins.bluefox.api.FoxPlugin
 import org.bukkit.command.CommandSender
 
-class HungryCommand(plugin: FoxPlugin) : FoxCommand(plugin, "hungry") {
+class HungryCommand(plugin: FoxPlugin) : FoxCommand(plugin, "hungry", aliases = arrayOf("hungy")) {
 
     override fun onTabComplete(sender: CommandSender, alias: String, args: Array<out String>): MutableList<String> =
         mutableListOf()
