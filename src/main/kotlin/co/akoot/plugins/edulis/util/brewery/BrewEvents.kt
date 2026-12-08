@@ -20,7 +20,6 @@ import org.bukkit.event.inventory.InventoryPickupItemEvent
 import org.bukkit.event.server.PluginEnableEvent
 import org.bukkit.inventory.ItemStack
 import org.bukkit.metadata.FixedMetadataValue
-import java.util.*
 import kotlin.random.Random
 
 class BrewEvents : Listener {
@@ -74,7 +73,9 @@ class BrewEvents : Listener {
 
                 player.world.dropItem(loc, pukeItem).apply {
                     velocity = loc.getDirection().multiply(0.5)
-                    owner = UUID.fromString("78277c50-4e17-48bf-af38-7a25143da732") // PENJAMIN
+                    portalCooldown = 32767
+                    setCanMobPickup(false)
+                    setCanPlayerPickup(false)
                     ticksLived = 5600 + (0..50).random()
                     setMetadata("brewery_puke", FixedMetadataValue(Edulis.instance, true))
                 }
