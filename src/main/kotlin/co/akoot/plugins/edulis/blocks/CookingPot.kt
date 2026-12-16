@@ -4,8 +4,8 @@ import co.akoot.plugins.bluefox.extensions.getMeta
 import co.akoot.plugins.bluefox.extensions.hasPDC
 import co.akoot.plugins.bluefox.extensions.setMeta
 import co.akoot.plugins.edulis.Edulis.Companion.key
-import co.akoot.plugins.plushies.api.Interactable
-import co.akoot.plugins.plushies.api.Sound
+import co.akoot.plugins.plushies.api.interactable.Interactable
+import co.akoot.plugins.plushies.api.interactable.Sound
 import co.akoot.plugins.plushies.api.Storage
 import co.akoot.plugins.plushies.api.openMenu
 import net.kyori.adventure.text.Component
