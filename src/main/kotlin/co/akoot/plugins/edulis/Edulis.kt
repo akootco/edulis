@@ -4,6 +4,8 @@ import co.akoot.plugins.bluefox.api.FoxConfig
 import co.akoot.plugins.bluefox.api.FoxPlugin
 import co.akoot.plugins.edulis.blocks.CookieJar
 import co.akoot.plugins.edulis.blocks.CookingPot
+import co.akoot.plugins.edulis.util.Furniture
+import co.akoot.plugins.edulis.blocks.Sink
 import co.akoot.plugins.edulis.blocks.cuttingboard.CBListener
 import co.akoot.plugins.edulis.commands.*
 import co.akoot.plugins.edulis.listeners.*
@@ -55,8 +57,12 @@ class Edulis : FoxPlugin("edulis") {
         registerEdulisRecipes()
         registerSchematics()
 
+        Furniture.load(this)
+
         Interactables.register(CookingPot)
         Interactables.register(CookieJar)
+        Interactables.register(Sink)
+
         recipePdcKeys += foodKey
         tradeSource.add(traderConfig)
     }
